@@ -55,18 +55,25 @@
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/newsreader-vf-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 
 /* ---- 1. TOKENS ----
-   Palette taken from the firm's printed monogram — teal A,
-   indigo M — with a restrained brass reserved exclusively for
-   credential and regulatory marks. Do not use brass for buttons,
-   headings or hovers. */
+   Sampled from the firm's actual logo, not approximated from it:
+   the teal of the A is #00A99D and the indigo of the M is #2E2C87.
+   Those two are the brand, and they appear as --teal-lift and
+   --navy. --teal and --teal-deep are darkened versions of the same
+   hue, needed because #00A99D on white is only about 2.4:1 and
+   cannot carry text. --teal is pinned at #00786F rather than
+   anything lighter because .kicker sets it at 11px on --paper, and
+   that combination lands at 4.90:1 - one shade brighter measured
+   4.49:1 and failed AA by a hundredth. Brass stays reserved for
+   credential and regulatory marks; it is not in the logo, so keep
+   it rare. */
 :root{
-  --ink:#0E1126;
-  --ink-2:#151A36;
-  --navy:#1E2650;
-  --navy-3:#2B3564;
-  --teal:#2A7C72;
-  --teal-lift:#3FA093;
-  --teal-deep:#164D46;
+  --ink:#14123A;
+  --ink-2:#1C1950;
+  --navy:#2E2C87;
+  --navy-3:#3F3CA5;
+  --teal:#00786F;
+  --teal-lift:#00A99D;
+  --teal-deep:#00655C;
   --brass:#A9863F;
   --brass-lift:#C9A961;
 
@@ -180,8 +187,16 @@ strong{font-weight:600}
 .btn.full{width:100%}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 
-/* ---- 5. MONOGRAM ---- */
-.mono-mark text{font-family:var(--serif);font-weight:500}
+/* ---- 5. MONOGRAM ----
+   An interlocking A and M. The A is drawn last so it sits in front
+   where the two cross, which is what makes it readable at 40px —
+   the previous version stacked two glyphs and lost the A entirely.
+   The M inherits currentColor so the mark reverses correctly on any
+   background; only the teal is fixed. */
+.mono-mark{flex:none}
+.mono-mark path{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.mono-mark .mk-a{stroke:var(--teal-lift)}
+.mono-mark .mk-m{stroke:currentColor}
 
 /* ---- 6. UTILITY STRIP + HEADER ---- */
 .strip{background:#080A18;color:#9BA1BE;font:400 .72rem/1 var(--mono);letter-spacing:.06em}

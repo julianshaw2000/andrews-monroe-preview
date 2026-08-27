@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Andrews &amp; Monroe Solicitors">
-  <!-- The firm's printed monogram: a teal A overlapping an indigo-white M,
-       on the site's ink background. Serif stack only — a favicon cannot
-       load a webfont, so Newsreader is requested and Georgia catches it. -->
-  <rect width="64" height="64" rx="10" fill="#0E1126"/>
-  <g font-family="Newsreader, Georgia, 'Times New Roman', serif" font-weight="500" font-size="42">
-    <text x="7" y="47" fill="#3FA093">A</text>
-    <text x="25" y="47" fill="#FFFFFF">M</text>
+  <!-- The firm's mark: an interlocking teal A in front of an indigo M,
+       reversed out on the site's ink. Drawn rather than typeset, because at
+       16px a pair of overlapping serif glyphs turns to mush — which is what
+       the previous favicon did. The paths are the same ones the header uses,
+       from a 44x40 grid, scaled to sit centred in the 64x64 box. -->
+  <rect width="64" height="64" rx="10" fill="#14123A"/>
+  <g transform="translate(6.3 7.6) scale(1.22)" fill="none"
+     stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 34V11l7 10 7-10v23" stroke="#FFFFFF"/>
+    <path d="M3 34 15 6l12 28M8 25.5h14" stroke="#00A99D"/>
   </g>
 </svg>

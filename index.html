@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrews &amp; Monroe Solicitors | Employment, Commercial, IT &amp; Family Law, London</title>
 <meta name="description" content="London solicitors for employment, business, technology and family law. Led by Johanna A. Cargill LLB LLM, 20+ years in practice. SRA regulated, no. 489238. Call 07521 844993.">
-<meta name="theme-color" content="#0E1126">
+<meta name="theme-color" content="#14123A">
 <link rel="canonical" href="https://julianshaw2000.github.io/andrews-monroe-demo/index.html">
 <!-- PREVIEW BUILD. Not the production markup: added at deploy time so an
      unfinished site carrying unverified regulatory content is never indexed
@@ -129,7 +129,10 @@
 
 /* ---- A. HOMEPAGE OVERRIDES ---- */
 h1,h2,h3,h4{line-height:1.08}
-h1{font-size:clamp(2.6rem,5.9vw,4.6rem);letter-spacing:-.022em}
+/* Capped lower than before: at 1440px the old 4.6rem maximum ran the
+   headline to five lines and pushed the intake card — the one thing on
+   this page that converts — off the bottom of the viewport. */
+h1{font-size:clamp(2.4rem,4.6vw,3.9rem);letter-spacing:-.022em}
 h2{font-size:clamp(1.95rem,3.7vw,2.95rem);letter-spacing:-.016em}
 h3{font-size:1.32rem;letter-spacing:-.008em;line-height:1.22}
 .kicker{margin-bottom:1.15rem}
@@ -199,7 +202,10 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap;font-family:var(
 
 .choices{display:grid;gap:.5rem;margin-bottom:1.3rem}
 .choice{
-  display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;
+  /* column, not row: .choice holds a text node plus a <u> sub-label, and as
+     a flex row those became two side-by-side columns. The .2rem top margin
+     on the <u> shows it was always meant to sit underneath. */
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:.85rem 1rem;
   border:1px solid var(--rule);border-radius:var(--r);background:var(--paper-2);
   cursor:pointer;text-align:left;font:400 .96rem/1.3 var(--sans);color:var(--text);
   transition:border-color .18s,background .18s;width:100%;
@@ -321,9 +327,9 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap;font-family:var(
 <header class="bar">
   <div class="bar__in">
     <a class="brand" href="#top" aria-label="Andrews and Monroe Solicitors — home">
-      <svg class="mono-mark" width="40" height="34" viewBox="0 0 40 34" aria-hidden="true">
-        <text x="0" y="27" font-size="34" fill="#3FA093">A</text>
-        <text x="10" y="27" font-size="34" fill="currentColor">M</text>
+      <svg class="mono-mark" width="42" height="38" viewBox="0 0 44 40" aria-hidden="true">
+        <path class="mk-m" d="M25 34V11l7 10 7-10v23"/>
+        <path class="mk-a" d="M3 34 15 6l12 28M8 25.5h14"/>
       </svg>
       <span>
         <span class="brand__n">Andrews &amp; Monroe</span>
@@ -351,9 +357,9 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap;font-family:var(
 
 <!-- ================= HERO ================= -->
 <section class="hero dark" id="top">
-  <svg class="hero__wm" viewBox="0 0 200 150" aria-hidden="true">
-    <text x="0" y="122" font-family="Newsreader, serif" font-size="152" fill="#3FA093">A</text>
-    <text x="54" y="122" font-family="Newsreader, serif" font-size="152" fill="#ffffff">M</text>
+  <svg class="hero__wm" viewBox="0 0 44 40" fill="none" aria-hidden="true">
+    <path d="M25 34V11l7 10 7-10v23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 34 15 6l12 28M8 25.5h14" stroke="#00A99D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 
   <div class="shell hero__grid">
@@ -856,9 +862,9 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap;font-family:var(
     <div class="foot__g">
       <div class="foot__b">
         <a class="brand" href="#top" style="color:#fff">
-          <svg class="mono-mark" width="36" height="30" viewBox="0 0 40 34" aria-hidden="true">
-            <text x="0" y="27" font-size="34" fill="#3FA093">A</text>
-            <text x="10" y="27" font-size="34" fill="#ffffff">M</text>
+          <svg class="mono-mark" width="38" height="34" viewBox="0 0 44 40" aria-hidden="true">
+            <path class="mk-m" d="M25 34V11l7 10 7-10v23"/>
+            <path class="mk-a" d="M3 34 15 6l12 28M8 25.5h14"/>
           </svg>
           <span><span class="brand__n">Andrews &amp; Monroe</span><span class="brand__s">Solicitors</span></span>
         </a>
